@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,17 +16,17 @@
     <div class="container nav-wrap">
       <a class="brand" href="index.html">SaYko</a>
 
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav class="navig" id="menu" aria-label="Navigation principale">
+      <nav class="navig" id="menu" aria-label="Main navigation">
         <ul>
-          <li><a href="index.html#presentation">Présentation</a></li>
-          <li><a href="index.html#travaux">Travaux</a></li>
-          <li><a href="index.html#langages">Langages</a></li>
+          <li><a href="index.html#presentation">About</a></li>
+          <li><a href="index.html#travaux">Works</a></li>
+          <li><a href="index.html#langages">Languages</a></li>
           <li><a href="contact.html" aria-current="page">Contact</a></li>
         </ul>
       </nav>
@@ -36,79 +36,85 @@
   <main>
 
     <section class="page-intro container">
-      <h1 id="page-titre">Parlons de votre projet</h1>
-      <p class="lead" id="page-lead">Décrivez votre besoin, je reviens vers vous par le moyen de contact que vous choisissez.</p>
+      <h1 id="page-titre">Let's talk about your project</h1>
+      <p class="lead" id="page-lead">Describe your needs and I'll get back to you through the contact method you choose.</p>
     </section>
 
     <section class="form-block container">
-      <!-- Message affiché quand les commandes sont fermées -->
       <div class="closed-msg" id="fermees" hidden>
-        <p>Les commandes sont fermées pour le moment. Pour toute question, écrivez-moi directement à <a href="mailto:saiko.buisness@gmail.com">saiko.buisness@gmail.com</a>.</p>
+        <p>Orders are closed for now. For any question, write to me directly at <a href="mailto:sayko.buisness@gmail.com">sayko.buisness@gmail.com</a>.</p>
       </div>
 
-      <!-- Formulaire envoyé à Formspree -->
       <form class="contact-form" id="demande" action="https://formspree.io/f/xoejzkyj" method="POST">
 
-        <!-- Champs techniques pour Formspree -->
-        <input type="hidden" name="_subject" value="Nouvelle demande de projet">
+        <input type="hidden" name="_subject" value="New project request">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 
         <div class="form-row">
           <div class="field">
-            <label for="nom">Nom</label>
+            <label for="nom">Name</label>
             <input id="nom" name="nom" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="type">Type de projet</label>
+            <label for="type">Type of project</label>
             <select id="type" name="type_projet" required>
-              <option value="" selected disabled>Choisir une option</option>
-              <option>Site web</option>
-              <option>Jeu vidéo</option>
-              <option>Autre</option>
+              <option value="" selected disabled>Choose an option</option>
+              <option>Website</option>
+              <option>Video game</option>
+              <option>Other</option>
             </select>
           </div>
         </div>
 
         <div class="form-row">
           <div class="field">
-            <label for="methode">Comment me contacter</label>
+            <label for="methode">How should I contact you?</label>
             <select id="methode" name="methode" required>
-              <option value="mail" selected>Mail</option>
+              <option value="mail" selected>Email</option>
               <option value="sms">SMS</option>
               <option value="whatsapp">WhatsApp</option>
               <option value="discord">Discord</option>
             </select>
           </div>
           <div class="field">
-            <label for="coord" id="coord-label">Adresse email</label>
-            <input id="coord" name="email" type="email" placeholder="vous@exemple.com" required>
+            <label for="coord" id="coord-label">Email address</label>
+            <input id="coord" name="email" type="email" placeholder="you@example.com" required>
           </div>
         </div>
 
         <div class="field">
-          <label for="message">Votre besoin</label>
-          <textarea id="message" name="message" rows="6" placeholder="Décrivez votre projet, vos objectifs et vos délais si vous en avez." required></textarea>
+          <label for="message">Your needs</label>
+          <textarea id="message" name="message" rows="6" placeholder="Describe your project, your goals and your deadlines if you have any." required></textarea>
         </div>
 
-        <!-- Vérification anti-spam : pas de name, donc pas envoyée à Formspree -->
         <div class="field captcha">
-          <label for="captcha" id="captcha-label">Anti-spam : combien font 3 + 5 ?</label>
+          <label for="captcha" id="captcha-label">Anti-spam: what is 3 + 5?</label>
           <input id="captcha" type="number" inputmode="numeric" autocomplete="off" required>
           <p class="field-error" id="captcha-erreur" role="alert"></p>
         </div>
 
-        <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+        <div class="consent">
+          <label class="check">
+            <input type="checkbox" name="confirmation_age" required>
+            <span>I confirm that I am at least 18 years old.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="conditions_acceptees" required>
+            <span>I accept the <a href="conditions.html" target="_blank" rel="noopener">Terms of Use</a>.</span>
+          </label>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Send request</button>
         <p class="form-status" id="statut" role="status"></p>
       </form>
     </section>
 
-    <!-- Confirmation avant envoi -->
     <dialog class="confirm" id="confirmation" aria-labelledby="confirm-titre">
-      <h2 id="confirm-titre">Envoyer votre demande ?</h2>
-      <p>Vérifiez vos informations avant l'envoi.</p>
+      <h2 id="confirm-titre">Send your request?</h2>
+      <p>Please check your information before sending.</p>
       <div class="confirm-actions">
-        <button class="btn btn-ghost" type="button" id="annuler">Annuler</button>
-        <button class="btn btn-danger" type="button" id="confirmer">Confirmer</button>
+        <button class="btn btn-ghost" type="button" id="annuler">Cancel</button>
+        <button class="btn btn-danger" type="button" id="confirmer">Confirm</button>
       </div>
     </dialog>
 
@@ -117,16 +123,16 @@
   <footer class="site-footer contact-footer">
     <div class="container footer-inner">
       <div>
-        <h2>Contactez-moi</h2>
-        <a class="mail" href="mailto:saiko.buisness@gmail.com">saiko.buisness@gmail.com</a>
+        <h2>Contact me</h2>
+        <a class="mail" href="mailto:sayko.buisness@gmail.com">sayko.buisness@gmail.com</a>
       </div>
       <div class="footer-meta">
-        <p>© 2026 SaYko</p>
+        <p>© 2026 SaYko · <a href="conditions.html">Terms of Use</a></p>
         <ul class="socials">
           <li><a href="https://linktr.ee/saykosx" target="_blank" rel="noopener">Linktree</a></li>
           <li><a href="https://x.com/SaYkoDev" target="_blank" rel="noopener">X (Twitter)</a></li>
           <li><a href="https://github.com/SaYk0Dev" target="_blank" rel="noopener">GitHub</a></li>
-<li><a href="https://discord.com/users/1066790661820530728" target="_blank" rel="noopener">Discord</a></li>
+          <li><a href="https://discord.com/users/1066790661820530728" target="_blank" rel="noopener">Discord</a></li>
         </ul>
       </div>
     </div>
@@ -140,7 +146,7 @@
       menu.classList.toggle('is-open', open);
       toggle.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
 
     toggle.addEventListener('click', () => {
@@ -151,7 +157,6 @@
       link.addEventListener('click', () => setMenu(false));
     });
 
-    // Formulaire
     const FORMULAIRE_URL = 'https://formspree.io/f/xoejzkyj';
     const form = document.getElementById('demande');
     const confirmation = document.getElementById('confirmation');
@@ -166,10 +171,10 @@
     let captchaReponse = 0;
 
     const champs = {
-      mail: { label: 'Adresse email', type: 'email', placeholder: 'vous@exemple.com', nom: 'email' },
-      sms: { label: 'Numéro de téléphone', type: 'tel', placeholder: '+33 6 12 34 56 78', nom: 'telephone' },
-      whatsapp: { label: 'Numéro WhatsApp', type: 'tel', placeholder: '+33 6 12 34 56 78', nom: 'whatsapp' },
-      discord: { label: 'Identifiant Discord', type: 'text', placeholder: 'ex : pseudo', nom: 'discord' }
+      mail: { label: 'Email address', type: 'email', placeholder: 'you@example.com', nom: 'email' },
+      sms: { label: 'Phone number', type: 'tel', placeholder: '+1 555 123 4567', nom: 'telephone' },
+      whatsapp: { label: 'WhatsApp number', type: 'tel', placeholder: '+1 555 123 4567', nom: 'whatsapp' },
+      discord: { label: 'Discord username', type: 'text', placeholder: 'e.g. username', nom: 'discord' }
     };
 
     function majChamp() {
@@ -184,7 +189,7 @@
       const a = Math.floor(Math.random() * 9) + 1;
       const b = Math.floor(Math.random() * 9) + 1;
       captchaReponse = a + b;
-      captchaLabel.textContent = `Anti-spam : combien font ${a} + ${b} ?`;
+      captchaLabel.textContent = `Anti-spam: what is ${a} + ${b}?`;
       captchaInput.value = '';
     }
 
@@ -196,7 +201,7 @@
       statut.classList.remove('is-error');
 
       if (Number(captchaInput.value) !== captchaReponse) {
-        captchaErreur.textContent = 'Réponse incorrecte, essayez encore.';
+        captchaErreur.textContent = 'Wrong answer, please try again.';
         nouveauCaptcha();
         captchaInput.focus();
         return;
@@ -214,7 +219,7 @@
       confirmation.close();
       confirmer.disabled = true;
       statut.classList.remove('is-error');
-      statut.textContent = 'Envoi en cours…';
+      statut.textContent = 'Sending…';
 
       try {
         const reponse = await fetch(FORMULAIRE_URL, {
@@ -224,16 +229,16 @@
         });
 
         if (!reponse.ok) {
-          throw new Error('Réponse ' + reponse.status);
+          throw new Error('Response ' + reponse.status);
         }
 
         form.reset();
         majChamp();
         nouveauCaptcha();
-        statut.textContent = 'Merci ! Votre demande a bien été envoyée.';
+        statut.textContent = 'Thank you! Your request has been sent.';
       } catch (erreur) {
         statut.classList.add('is-error');
-        statut.textContent = "L'envoi a échoué. Réessayez, ou écrivez-moi directement à saiko.buisness@gmail.com.";
+        statut.textContent = "Sending failed. Please try again, or email me directly at sayko.buisness@gmail.com.";
       } finally {
         confirmer.disabled = false;
       }
@@ -242,12 +247,11 @@
     nouveauCaptcha();
   </script>
 
-
   <script src="config.js"></script>
   <script>
-    if (!COMMANDES_OUVERTES) {
-      document.getElementById('page-titre').textContent = 'Commandes fermées';
-      document.getElementById('page-lead').textContent = "Je n'accepte pas de nouvelle demande pour le moment.";
+    if (!commissions_open) {
+      document.getElementById('page-titre').textContent = 'Orders closed';
+      document.getElementById('page-lead').textContent = "I'm not accepting new requests at the moment.";
       document.getElementById('demande').hidden = true;
       document.getElementById('fermees').hidden = false;
     }

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Use | SaYko</title>
+  <link rel="icon" type="image/png" href="Assets/img/SK logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">SaYko</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="navig" id="menu" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html#presentation">About</a></li>
+          <li><a href="index.html#travaux">Works</a></li>
+          <li><a href="index.html#langages">Languages</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-intro container">
+      <h1>Terms of Use</h1>
+      <p class="lead">These terms govern project requests sent through this website. Last updated: 30 November 2026.</p>
+    </section>
+
+    <section class="form-block container">
+      <div class="legal-text">
+
+        <h2>1. Purpose</h2>
+        <p>These terms govern project requests sent through this website and the relationship between SaYko and the client. They apply to every request, wherever the client lives.</p>
+
+        <h2>2. Age and capacity</h2>
+        <p>Requests are reserved for persons aged 18 or over who are legally capable of entering into a contract in their country. By ticking the corresponding box, you confirm that you meet this condition. A request from a minor cannot result in a contract.</p>
+
+        <h2>3. Requests and quotes</h2>
+        <p>Each request is reviewed before a reply is sent. No work is owed until a quote has been accepted in writing. The quote sets out the scope, price, timeline and payment terms.</p>
+
+        <h2>4. Payment</h2>
+        <p>A deposit may be requested when the quote is accepted. Prices, currency and payment schedule are stated in the quote.</p>
+
+        <h2>5. Timelines and cooperation</h2>
+        <p>Timelines are indicative unless the quote states otherwise. They may be extended if materials or feedback requested from the client arrive late.</p>
+
+        <h2>6. Revisions</h2>
+        <p>The number of revision rounds included is stated in the quote. Additional changes are subject to a separate quote.</p>
+
+        <h2>7. Intellectual property</h2>
+        <p>Rights in the deliverables transfer to the client once payment is complete. Until then, the work remains the property of SaYko. Unless the client objects in writing, SaYko may display the work in its portfolio.</p>
+
+        <h2>8. Cancellation</h2>
+        <p>The client may cancel a request at any time before the quote is signed, free of charge. Once the quote is accepted, the deposit covers the work already performed.</p>
+
+        <h2>9. Liability</h2>
+        <p>SaYko commits to performing services with care but does not guarantee any commercial result. For projects built on Roblox or other third-party services, changes to those platforms may affect a project; SaYko is not responsible for such changes.</p>
+
+        <h2>10. Personal data</h2>
+        <p>Information you send is used only to answer your request. It is processed in line with Lebanese Law No. 81/2018 on electronic transactions and personal data protection and, for clients in the European Union, with the GDPR where it applies. It is passed to the form service Formspree solely for delivery. You may request access, correction or deletion by writing to <a href="mailto:saiko.buisness@gmail.com">saiko.buisness@gmail.com</a>.</p>
+
+        <h2>11. Governing law and language</h2>
+        <p>These terms are governed by the laws of Lebanon, including the Code of Obligations and Contracts and the Lebanese consumer protection law. Mandatory rules of the client's country of residence still apply where they are more protective of the client.</p>
+        <p>Disputes are first subject to amicable settlement. Failing that, they are submitted to the competent courts of Lebanon.</p>
+        <p>These terms are written in English. If they are translated, the English version prevails.</p>
+
+        <h2>12. Contact</h2>
+        <p>For any question about these terms, write to <a href="mailto:saiko.buisness@gmail.com">saiko.buisness@gmail.com</a>.</p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-meta">
+      <p>© 2026 SaYko · <a href="conditions.html">Terms of Use</a></p>
+      <ul class="socials">
+        <li><a href="https://linktr.ee/saykosx" target="_blank" rel="noopener">Linktree</a></li>
+        <li><a href="https://x.com/SaYkoDev" target="_blank" rel="noopener">X (Twitter)</a></li>
+        <li><a href="https://github.com/SaYk0Dev" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://discord.com/users/1066790661820530728" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('menu');
+
+    function setMenu(open) {
+      menu.classList.toggle('is-open', open);
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    toggle.addEventListener('click', () => {
+      setMenu(!menu.classList.contains('is-open'));
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+  </script>
+
+</body>
+</html>
