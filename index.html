@@ -1,126 +1,115 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>SaYko/ Portfolio</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <!-- Cloudflare Web Analytics -->
-    <script
-      type="module"
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "55707f401db84fe1869507fc5a76c4c0"}'
-    ></script>
-    <meta
-      name="description"
-      content="Portfolio de SaYko : jeux vidéo, sites web et applications."
-    />
-    <link rel="icon" type="image/svg+xml" href="Assets/favicon.svg" />
-    <meta name="theme-color" content="#0d1117" />
-    <meta property="og:title" content="SaYko | Portfolio" />
-    <meta property="og:description" content="Jeux vidéo, sites web et applications." />
-    <meta property="og:type" content="website" />
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaYko/ Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="Assets/favicon.svg">
+  <meta name="description" content="Portfolio de SaYko : développeur jeux vidéo et sites web. Venez découvrir mon univers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Cloudflare Web Analytics -->
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "55707f401db84fe1869507fc5a76c4c0"}'
+  ></script>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <span class="pill"><span class="dot-live"></span> En ligne // Prépare une masterclass</span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Changer le thème">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
 
-    <script>
-      let t;
-      try {
-        t = localStorage.theme;
-      } catch (e) {}
-      document.documentElement.dataset.theme =
-        t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    </script>
-  </head>
-  <body>
-    <!-- nav bar -->
-    <nav class="barre" aria-label="Pages">
-      <a class="logo" href="#accueil" data-page="accueil" aria-label="Accueil">&lt;SY/&gt;</a>
-      <a class="onglet" href="#accueil" data-page="accueil" aria-label="Accueil"
-        ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512">
-          <path
-            d="M575.8 255.5c0 18-15 32.1-32 32.1l-32 0 .7 160.2c0 2.7-.2 5.4-.5 8.1l0 16.2c0 22.1-17.9 40-40 40l-16 0c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1L416 512l-24 0c-22.1 0-40-17.9-40-40l0-24 0-64c0-17.7-14.3-32-32-32l-64 0c-17.7 0-32 14.3-32 32l0 64 0 24c0 22.1-17.9 40-40 40l-24 0-31.9 0c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2l-16 0c-22.1 0-40-17.9-40-40l0-112c0-.9 0-1.9 .1-2.8l0-69.7-32 0c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"
-          /></svg
-        ><span>accueil.md</span></a
-      >
-      <a class="onglet" href="#projets" data-page="projets" aria-label="Projets"
-        ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-          <path
-            d="M64 480H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H288c-10.1 0-19.6-4.7-25.6-12.8L243.2 57.6C231.1 41.5 212.1 32 192 32H64C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64z"
-          /></svg
-        ><span>projets/</span></a
-      >
-      <a class="onglet" href="#contact" data-page="contact" aria-label="Contact"
-        ><svg
-          aria-hidden="true"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 512 512"
-          aria-hidden="true"
-        >
-          <path
-            d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"
-          /></svg
-        ><span>contact.js</span></a
-      >
-      <button id="mode" type="button" role="switch" aria-label="Mode sombre">
-        <b
-          ><i class="soleil"
-            ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-              <path
-                d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"
-              /></svg></i
-          ><i class="lune"
-            ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
-              <path
-                d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"
-              /></svg></i
-        ></b>
+    <header class="identity">
+      <!-- Console bmo -->
+      <div class="bmo-console" id="bmo-console">
+        <div class="bmo-screen" id="bmo-screen">
+          <div class="bmo-screen-top">
+            <span class="bmo-id"><i class="fa-solid fa-microchip"></i> SAYKO-OS</span>
+            <span class="bmo-ver" id="bmo-ver">v26.4</span>
+          </div>
+          <div class="bmo-status-line">
+            <span class="bmo-prompt" id="bmo-prompt">&gt; READY_</span>
+            <span class="bmo-led" aria-hidden="true"></span>
+          </div>
+          <div class="bmo-wave"></div>
+        </div>
+
+        <div class="bmo-deck">
+          <div class="bmo-slot" title="Cartouche active">
+            <span></span>
+          </div>
+
+          <div class="bmo-controls">
+            <div class="bmo-dpad" aria-hidden="true">
+              <span class="d-v"></span>
+              <span class="d-h"></span>
+            </div>
+            <div class="bmo-btns">
+              <button class="bmo-btn btn-ping" id="ping-btn" type="button" aria-label="Tester la console">A</button>
+              <button class="bmo-btn btn-mode" id="mode-btn" type="button" aria-label="Changer le message">B</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="name">SaYko</h1>
+      <p class="role">Développeur Jeux Vidéo &amp; Sites Web <span class="sep">·</span> FR</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Sections du portfolio">
+      <button class="tab" role="tab" aria-selected="true" data-tab="apropos">
+        <i class="fa-solid fa-user"></i> À propos
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="projets">
+        <i class="fa-solid fa-layer-group"></i> Projets
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="liens">
+        <i class="fa-solid fa-link"></i> Liens
       </button>
     </nav>
 
     <main>
-      <div class="page">
-        <div class="gouttiere" aria-hidden="true"></div>
+      <section class="panel active" id="apropos" role="tabpanel">
+        <div class="card bio">
+          <h2>// qui suis-je</h2>
+          <p>Je conçois des jeux, des interfaces rapides et des outils interactifs avec une identité soignée.</p>
+          <button class="copy-row" id="copy-mail" type="button">
+            <span class="row-left">
+              <span class="ico-box ico-mail"><i class="fa-regular fa-envelope"></i></span>
+              <span id="mail-text">sayko.buisness@gmail.com</span>
+            </span>
+            <span class="mono-action"><i class="fa-regular fa-copy"></i> Copier</span>
+          </button>
+        </div>
+      </section>
 
-        <!-- ==================== PAGE 1 : ACCUEIL ==================== -->
-        <section class="vue accueil" id="vue-accueil">
-          <div class="readme">
-            <p class="fil">SaYko / README.md</p>
-            <h1>Salut, moi c'est <em>SaYko</em>.</h1>
-            <p class="devise">Je donne <em>vie</em> à vos <em>créations</em>.</p>
-            <p class="intro">
-              Je développe des jeux vidéo, des sites web et des applications. Vous avez une idée ?
-              Parlons-en.
-            </p>
-            <div class="actions">
-              <a class="btn" href="#contact" data-page="contact">Me contacter</a>
-              <a class="btn second" href="#projets" data-page="projets">Voir mes projets</a>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== PAGE 2 : PROJETS ==================== -->
-        <section class="vue" id="vue-projets">
-          <p class="fil">SaYko / projets</p>
-          <h2>Mes projets</h2>
-          <div class="grille">
+      <section class="panel" id="projets" role="tabpanel">
+        <div class="sub-group">
+          <h2 class="sub-title">jeux//</h2>
+          <div class="grid-2">
             <a
-              class="carte"
+              class="project-card"
               href="https://www.roblox.com/games/107363146401193/Mages-Legacy"
               target="_blank"
               rel="noopener"
             >
-              <div class="visuel">
+              <div class="project-thumb">
                 <img
                   src="Assets/MagesLegacyLogo.png"
                   alt="Logo de Mages Legacy"
                   onerror="this.replaceWith('ML')"
-                />
-                <span class="badge">Roblox</span>
+                >
+                <span class="project-badge">Roblox</span>
               </div>
-              <div class="infos">
+              <div class="project-info">
                 <h3>Mages Legacy</h3>
                 <span class="etat developpement">En développement...</span>
                 <p>Un RPG en monde ouvert autour de la magie.</p>
@@ -130,199 +119,46 @@
               </div>
             </a>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- ==================== PAGE 3 : CONTACT ==================== -->
-        <section class="vue" id="vue-contact">
-          <p class="fil">
-            <svg
-              aria-hidden="true"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 512 512"
-              aria-hidden="true"
-            >
-              <path
-                d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"
-              />
-            </svg>
-            contact
-          </p>
-          <h2>Contactez-moi</h2>
-          <div class="message">
-            <div class="avatar">S</div>
-            <div>
-              <strong>SaYko</strong>
-              <p>Une idée, un projet, une question ? Le plus direct est de m'écrire par e-mail.</p>
-            </div>
-          </div>
-          <div class="mail">
-            <a href="mailto:contact@sayko.dev"
-              ><svg
-                aria-hidden="true"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 512 512"
-                aria-hidden="true"
-              >
-                <path
-                  d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"
-                /></svg
-              ><span id="email">contact@sayko.dev</span></a
-            >
-            <button id="copier" type="button">Copier</button>
-          </div>
-          <ul class="reseaux">
-            <li>
-              <a href="https://x.com/SaYkoDev" target="_blank" rel="noopener"
-                ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                  <path
-                    d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"
-                  />
-                </svg>
-                X</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/SaYk0Dev" target="_blank" rel="noopener"
-                ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512">
-                  <path
-                    d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"
-                  />
-                </svg>
-                GitHub</a
-              >
-            </li>
-            <li>
-              <a href="https://roblox.com/users/4364567372/profile" target="_blank" rel="noopener"
-                ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                  <path
-                    d="M104.2 3.1L3.1 407.8 407.8 508.9 508.9 104.2 104.2 3.1zm196.4 303.6l-102.5-25.6 25.6-102.5 102.5 25.6-25.6 102.5z"
-                  />
-                </svg>
-                Roblox</a
-              >
-            </li>
-          </ul>
-          <small>© 2026 SaYko. Tous droits réservés.</small>
-        </section>
-      </div>
+      <section class="panel" id="liens" role="tabpanel">
+        <div class="card list">
+          <a class="link-row gh" href="https://github.com/SaYk0Dev" target="_blank" rel="noopener">
+            <span class="row-left">
+              <span class="ico-box"><i class="fa-brands fa-github"></i></span>
+              <span>GitHub</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+          </a>
+          <a class="link-row xw" href="https://x.com/SaYkoDev" target="_blank" rel="noopener">
+            <span class="row-left">
+              <span class="ico-box"><i class="fa-brands fa-x-twitter"></i></span>
+              <span>X</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+          </a>
+          <a class="link-row rb" href="https://www.roblox.com/fr/users/4364567372/profile" target="_blank" rel="noopener">
+            <span class="row-left">
+              <span class="ico-box"><i class="fa-solid fa-gamepad"></i></span>
+              <span>Roblox</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square go"></i>
+          </a>
+        </div>
+      </section>
     </main>
 
-    <footer class="statut">
-      <span
-        ><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-          <path
-            d="M80 104a24 24 0 1 0 0-48 24 24 0 1 0 0 48zm80-24c0 32.8-19.7 61-48 73.3l0 87.8c18.8-10.9 40.7-17.1 64-17.1l96 0c35.3 0 64-28.7 64-64l0-6.7C307.7 141 288 112.8 288 80c0-44.2 35.8-80 80-80s80 35.8 80 80c0 32.8-19.7 61-48 73.3l0 6.7c0 70.7-57.3 128-128 128l-96 0c-35.3 0-64 28.7-64 64l0 6.7c28.3 12.3 48 40.5 48 73.3c0 44.2-35.8 80-80 80s-80-35.8-80-80c0-32.8 19.7-61 48-73.3l0-6.7 0-198.7C19.7 141 0 112.8 0 80C0 35.8 35.8 0 80 0s80 35.8 80 80zm232 0a24 24 0 1 0 -48 0 24 24 0 1 0 48 0zM80 456a24 24 0 1 0 0-48 24 24 0 1 0 0 48z"
-          />
-        </svg>
-        main</span
-      >
-      <span class="pousse" id="position">Ln 1, Col 1</span>
-      <span>UTF-8</span>
-      <span id="langue">Markdown</span>
+    <footer class="footer">
+      <span>© 2026 SaYko. Tous droits réservés.</span>
+      <span class="mono"><i class="fa-solid fa-bolt"></i> itéré à la main</span>
     </footer>
+  </div>
 
-    <script>
-      /* ---------- 1. Les trois pages ---------- */
-      const PAGES = { accueil: "Markdown", projets: "Dossier", contact: "Contact" };
-      const contenu = document.querySelector("main");
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-check"></i> <span id="toast-txt">Copié !</span>
+  </div>
 
-      function afficherPage(demande) {
-        const nom = Object.prototype.hasOwnProperty.call(PAGES, demande) ? demande : "accueil";
-        document.querySelectorAll(".vue").forEach((vue) => (vue.hidden = vue.id !== "vue-" + nom));
-        document.querySelectorAll(".onglet").forEach((onglet) => {
-          const actif = onglet.dataset.page === nom;
-          onglet.classList.toggle("actif", actif);
-          if (actif) onglet.setAttribute("aria-current", "page");
-          else onglet.removeAttribute("aria-current");
-        });
-        document.getElementById("langue").textContent = PAGES[nom];
-        contenu.scrollTop = 0;
-      }
-
-      document.querySelectorAll("[data-page]").forEach((lien) => {
-        lien.addEventListener("click", (evenement) => {
-          if (evenement.ctrlKey || evenement.metaKey || evenement.shiftKey) return; // nouvel onglet
-          evenement.preventDefault();
-          afficherPage(lien.dataset.page);
-          try {
-            if (location.hash !== "#" + lien.dataset.page)
-              history.pushState(null, "", "#" + lien.dataset.page);
-          } catch (erreur) {
-            // certains aperçus bloquent l'historique : la page change quand même
-          }
-        });
-      });
-      window.addEventListener("popstate", () => afficherPage(location.hash.slice(1)));
-      window.addEventListener("hashchange", () => afficherPage(location.hash.slice(1)));
-      afficherPage(location.hash.slice(1));
-
-      /* ---------- 2. Thème clair / sombre ---------- */
-      const racine = document.documentElement;
-      const boutonMode = document.getElementById("mode");
-
-      function appliquerTheme(theme) {
-        racine.dataset.theme = theme;
-        boutonMode.setAttribute("aria-checked", theme === "dark");
-        try {
-          localStorage.theme = theme;
-        } catch (erreur) {
-          // stockage bloqué : le choix n'est simplement pas mémorisé
-        }
-      }
-      appliquerTheme(racine.dataset.theme);
-      boutonMode.addEventListener("click", () =>
-        appliquerTheme(racine.dataset.theme === "dark" ? "light" : "dark"),
-      );
-
-      /* ---------- 3. Numéros de ligne (ordinateur) ---------- */
-      const page = document.querySelector(".page");
-      const gouttiere = document.querySelector(".gouttiere");
-      const position = document.getElementById("position");
-      let totalLignes = 1;
-
-      function afficherPosition(ligne, colonne) {
-        position.textContent = `Ln ${Math.max(1, Math.min(ligne, totalLignes))}, Col ${Math.max(1, colonne)}`;
-      }
-      new ResizeObserver(() => {
-        totalLignes = Math.floor(gouttiere.clientHeight / 24) || 1;
-        gouttiere.textContent = Array.from({ length: totalLignes }, (_, i) => i + 1).join("\n");
-      }).observe(page);
-      contenu.addEventListener("mousemove", (e) => {
-        const zone = page.getBoundingClientRect();
-        afficherPosition(
-          Math.floor((e.clientY - zone.top) / 24) + 1,
-          Math.floor((e.clientX - zone.left - 48) / 8) + 1,
-        );
-      });
-      contenu.addEventListener("scroll", () => {
-        const maximum = contenu.scrollHeight - contenu.clientHeight;
-        if (maximum > 0)
-          afficherPosition(1 + Math.round((contenu.scrollTop / maximum) * (totalLignes - 1)), 1);
-      });
-
-      /* ---------- 4. Copier l'e-mail ---------- */
-      const boutonCopier = document.getElementById("copier");
-
-      async function copier(texte) {
-        try {
-          await navigator.clipboard.writeText(texte);
-          return true;
-        } catch (erreur) {
-          // méthode de secours
-          const zone = document.createElement("textarea");
-          zone.value = texte;
-          document.body.append(zone);
-          zone.select();
-          const reussi = document.execCommand("copy");
-          zone.remove();
-          return reussi;
-        }
-      }
-      boutonCopier.addEventListener("click", async () => {
-        const reussi = await copier(document.getElementById("email").textContent.trim());
-        boutonCopier.textContent = reussi ? "Copié !" : "Échec";
-        setTimeout(() => (boutonCopier.textContent = "Copier"), 1800);
-      });
-    </script>
-  </body>
+  <script src="app.js" defer></script>
+</body>
 </html>

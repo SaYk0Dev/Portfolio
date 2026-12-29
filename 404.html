@@ -1,26 +1,98 @@
-<!doctype html>
-<html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Page introuvable | SaYko</title>
-    <link rel="icon" type="image/svg+xml" href="Assets/favicon.svg" />
-    <link rel="stylesheet" href="style.css" />
-    <script>
-      let t;
-      try {
-        t = localStorage.theme;
-      } catch (e) {}
-      document.documentElement.dataset.theme =
-        t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    </script>
-  </head>
-  <body class="introuvable">
-    <main>
-      <p class="fil">erreur 404</p>
-      <h1>Page introuvable.</h1>
-      <p>Cette page n'existe pas.</p>
-      <p><br /><a class="btn" href="index.html">Retour à l'accueil</a></p>
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaYko/ 404</title>
+  <link rel="icon" type="image/svg+xml" href="Assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Cloudflare Web Analytics -->
+  <script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token": "55707f401db84fe1869507fc5a76c4c0"}'
+  ></script>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <span class="pill"><span class="dot-live" style="background:#ff6b6b;box-shadow:none;animation:none;"></span> signal // introuvable</span>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Changer le thème">
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </div>
+
+    <header class="identity">
+      <div class="bmo-console" id="bmo-console">
+        <div class="bmo-screen" id="bmo-screen">
+          <div class="bmo-screen-top">
+            <span class="bmo-id"><i class="fa-solid fa-triangle-exclamation"></i> SAYKO-OS</span>
+            <span class="bmo-ver">ERR</span>
+          </div>
+          <div class="bmo-status-line">
+            <span class="bmo-prompt">&gt; ERREUR 404_</span>
+            <span class="bmo-led" style="background:#ff6b6b;" aria-hidden="true"></span>
+          </div>
+          <div class="bmo-wave"></div>
+        </div>
+
+        <div class="bmo-deck">
+          <div class="bmo-slot" title="Cartouche introuvable">
+            <span style="background:#ff6b6b;"></span>
+          </div>
+
+          <div class="bmo-controls">
+            <div class="bmo-dpad" aria-hidden="true">
+              <span class="d-v"></span>
+              <span class="d-h"></span>
+            </div>
+            <div class="bmo-btns">
+              <a class="bmo-btn btn-ping" href="index.html" style="display:grid;place-items:center;text-decoration:none;" aria-label="Retour à l'accueil">A</a>
+              <button class="bmo-btn btn-mode" type="button" onclick="history.back()" aria-label="Page précédente">B</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="name">Page introuvable</h1>
+      <p class="role">Cette URL n’existe pas ou a été déplacée.</p>
+    </header>
+
+    <main style="margin-top:1.2rem;">
+      <div class="card" style="text-align:center;">
+        <h2>// diagnostic</h2>
+        <p style="color:var(--muted);font-size:0.9rem;">La cartouche demandée n’a pas répondu. Retourne sur la page principale pour continuer la visite.</p>
+        <a
+          class="link-row"
+          href="index.html"
+          style="margin-top:1rem;justify-content:center;gap:0.55rem;background:var(--grad);color:#06131f;font-weight:700;border:0;"
+        >
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Retour à l’accueil</span>
+        </a>
+      </div>
     </main>
-  </body>
+
+    <footer class="footer">
+      <span>© 2026 SaYko. Tous droits réservés.</span>
+      <span class="mono"><i class="fa-solid fa-bolt"></i> code 404</span>
+    </footer>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const themeIcon = themeBtn.querySelector('i');
+
+    themeBtn.addEventListener('click', () => {
+      const isDark = html.dataset.theme === 'dark';
+      html.dataset.theme = isDark ? 'light' : 'dark';
+      themeIcon.className = isDark ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    });
+  </script>
+</body>
 </html>
