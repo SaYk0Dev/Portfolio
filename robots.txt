@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sayk0dev.github.io/Portfolio/sitemap.xml
