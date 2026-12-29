@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Page introuvable | SaYko</title>
+    <link rel="icon" type="image/svg+xml" href="Assets/favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      let t;
+      try {
+        t = localStorage.theme;
+      } catch (e) {}
+      document.documentElement.dataset.theme =
+        t || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    </script>
+  </head>
+  <body class="introuvable">
+    <main>
+      <p class="fil">erreur 404</p>
+      <h1>Page introuvable.</h1>
+      <p>Cette page n'existe pas.</p>
+      <p><br /><a class="btn" href="index.html">Retour à l'accueil</a></p>
+    </main>
+  </body>
+</html>
