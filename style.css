@@ -11,6 +11,16 @@
   --mono: "JetBrains Mono", monospace;
 }
 
+html {
+  font-size: 125%;
+}
+
+@media (max-width: 520px) {
+  html {
+    font-size: 100%;
+  }
+}
+
 [data-theme="light"] {
   --bg: #f1f7fb;
   --surface: #ffffff;
