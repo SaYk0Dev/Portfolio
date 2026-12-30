@@ -62,7 +62,7 @@
     <main style="margin-top:1.2rem;">
       <div class="card" style="text-align:center;">
         <h2>// diagnostic</h2>
-        <p style="color:var(--muted);font-size:0.9rem;">La cartouche demandée n’a pas répondu. Retourne sur la page principale pour continuer la visite.</p>
+        <p style="color:var(--muted);font-size:0.9rem;">La cartouche demandée n’a pas répondu. Retournez sur la page principale pour continuer la visite.</p>
         <a
           class="link-row"
           href="index.html"
@@ -80,16 +80,5 @@
     </footer>
   </div>
 
-  <script>
-    const html = document.documentElement;
-    const themeBtn = document.getElementById('theme-toggle');
-    const themeIcon = themeBtn.querySelector('i');
-
-    themeBtn.addEventListener('click', () => {
-      const isDark = html.dataset.theme === 'dark';
-      html.dataset.theme = isDark ? 'light' : 'dark';
-      themeIcon.className = isDark ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
-    });
-  </script>
 </body>
 </html>

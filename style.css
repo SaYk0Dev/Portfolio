@@ -412,6 +412,16 @@ body {
   border: 1px solid rgba(7, 193, 250, 0.3);
 }
 
+.project-badge.roblox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #1e3a8a;
+  color: #fff;
+  border-color: #1e3a8a;
+}
+.project-badge.roblox svg { width: 0.9em; height: 0.9em; }
+
 /* Liens */
 .copy-row, .link-row {
   margin-top: 1rem;
@@ -458,6 +468,14 @@ body {
 .copy-row:hover .ico-box,
 .link-row:hover .ico-box {
   transform: rotate(3deg) scale(1.06);
+}
+
+.copy-row .row-left { min-width: 0; }
+#mail-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+  font-size: clamp(0.7rem, 3.6vw, 1.12rem);
 }
 
 .ico-mail { background: linear-gradient(135deg, #07c1fa, #0088cc); }
@@ -511,4 +529,6 @@ body {
   .card p { font-size: 0.95rem; }
   .copy-row, .link-row { font-size: 0.9rem; }
   .grid-2 { grid-template-columns: 1fr; }
+  .copy-row { padding: 0.8rem; }
+  .copy-row .row-left { gap: 0.65rem; }
 }
